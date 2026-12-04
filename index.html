@@ -1,0 +1,493 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Missing you everyday</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Great+Vibes&display=swap');
+
+:root {
+    --rose: #f29ab0;
+    --pale: #ffe3ea;
+    --night: #160b16;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(
+        ellipse at 50% 25%,
+        #552039 0,
+        #281322 42%,
+        #110b14 100%
+    );
+    color: #ffedf1;
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+}
+
+/* STAR BACKGROUND */
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: .65;
+    background-image:
+        radial-gradient(2px 2px at 12% 20%, #fff 50%, transparent 60%),
+        radial-gradient(1px 1px at 75% 13%, #ffdce6 50%, transparent 60%),
+        radial-gradient(2px 2px at 88% 68%, #fff 50%, transparent 60%),
+        radial-gradient(1px 1px at 33% 77%, #ffdce6 50%, transparent 60%);
+    background-size: 330px 290px;
+}
+
+/* NAVIGATION */
+
+nav {
+    height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 7vw;
+    border-bottom: 1px solid #f29ab033;
+    position: relative;
+    z-index: 2;
+}
+
+.logo {
+    font: 30px 'Great Vibes', cursive;
+    color: var(--rose);
+}
+
+nav a {
+    color: #f6dce4;
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+/* MAIN CONTENT */
+
+main {
+    max-width: 1050px;
+    margin: auto;
+    padding: 70px 24px 45px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+.kicker {
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    font-size: 10px;
+    color: #e8a0b3;
+}
+
+h1 {
+    font: clamp(58px, 10vw, 104px)/.98 'Great Vibes', cursive;
+    color: #ffb2c4;
+    font-weight: 400;
+    margin: 24px 0 16px;
+    text-shadow: 0 0 30px #ff6c9b55;
+}
+
+.subtitle {
+    font: italic clamp(17px, 3vw, 22px) 'Playfair Display', serif;
+    color: #f3cbd6;
+}
+
+/* ANIMATED HEART */
+
+.heart-scene {
+    height: 210px;
+    display: grid;
+    place-items: center;
+    position: relative;
+    margin: 12px auto 4px;
+}
+
+.heart {
+    font-size: 100px;
+    color: #ff527d;
+    filter: drop-shadow(0 0 18px #ff2d6b);
+    animation: beat 1.5s ease-in-out infinite;
+}
+
+@keyframes beat {
+    0%, 100% { transform: scale(1); }
+    15% { transform: scale(1.13); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.08); }
+}
+
+.orbit {
+    position: absolute;
+    width: 175px;
+    height: 175px;
+    border: 1px solid #ff9db533;
+    border-radius: 50%;
+    animation: spin 18s linear infinite;
+}
+
+.orbit:before,
+.orbit:after {
+    content: '♡';
+    position: absolute;
+    color: #ff9db5;
+    font-size: 22px;
+}
+
+.orbit:before {
+    top: 8px;
+    left: 25px;
+}
+
+.orbit:after {
+    bottom: 5px;
+    right: 25px;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* LOVE LETTER */
+
+.letter {
+    max-width: 690px;
+    margin: 10px auto 0;
+    padding: 34px clamp(22px, 5vw, 55px);
+    border: 1px solid #f5a5bb44;
+    border-radius: 22px;
+    background: linear-gradient(
+        145deg,
+        #ffffff0c,
+        #ffffff04
+    );
+    box-shadow: 0 20px 70px #0003;
+    backdrop-filter: blur(8px);
+}
+
+.letter h2 {
+    font: italic 26px 'Playfair Display', serif;
+    color: #ffc2d0;
+    margin: 0 0 20px;
+}
+
+.letter p {
+    font: 16px/2 'DM Sans', sans-serif;
+    color: #f3dce3;
+    font-weight: 300;
+    margin: 0 0 15px;
+}
+
+.signature {
+    font: 36px 'Great Vibes', cursive;
+    color: #ff9fb8;
+    margin-top: 20px;
+}
+
+/* BUTTONS */
+
+.actions {
+    display: flex;
+    gap: 13px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 30px 0 12px;
+}
+
+button {
+    border-radius: 40px;
+    padding: 14px 25px;
+    font: 13px 'DM Sans', sans-serif;
+    letter-spacing: .5px;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.primary {
+    border: 1px solid #ff9db5;
+    background: linear-gradient(110deg, #e84b78, #9d234d);
+    color: white;
+    box-shadow: 0 0 22px #ed477544;
+}
+
+.secondary {
+    border: 1px solid #f7c3d044;
+    background: #ffffff08;
+    color: #f8dce5;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.13);
+}
+
+#response {
+    min-height: 54px;
+    color: #ffc2d0;
+    font: italic 17px 'Playfair Display', serif;
+    margin: 17px auto 0;
+    max-width: 540px;
+}
+
+.small {
+    font-size: 11px;
+    color: #b98b9c;
+    letter-spacing: 1px;
+    margin-top: 38px;
+}
+
+/* FALLING PETALS */
+
+.petals {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.petal {
+    position: absolute;
+    top: -30px;
+    color: #ff7d9d;
+    opacity: .7;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translate(var(--drift), 110vh) rotate(600deg);
+        opacity: 0;
+    }
+}
+
+footer {
+    text-align: center;
+    color: #9e7484;
+    font-size: 10px;
+    letter-spacing: 2px;
+    padding: 15px 20px 30px;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media(max-width: 600px) {
+    nav {
+        height: 64px;
+        padding: 0 20px;
+    }
+
+    main {
+        padding-top: 48px;
+    }
+
+    .heart-scene {
+        height: 175px;
+    }
+
+    .heart {
+        font-size: 82px;
+    }
+
+    .orbit {
+        width: 145px;
+        height: 145px;
+    }
+
+    .letter {
+        padding: 27px 22px;
+    }
+
+    .letter p {
+        font-size: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+<div class="petals" id="petals"></div>
+
+<!-- NAVIGATION -->
+
+<nav>
+    <div class="logo">A letter from my heart</div>
+    <a href="#letter">READ MY LETTER</a>
+</nav>
+
+<!-- MAIN WEBSITE -->
+
+<main>
+
+    <div class="kicker">
+        Some feelings never really leave
+    </div>
+
+    <h1>I Miss You</h1>
+
+    <div class="subtitle">
+        And if I'm being honest...
+        I still wish it could be us.
+    </div>
+
+    <!-- HEART ANIMATION -->
+
+    <div class="heart-scene">
+        <div class="orbit"></div>
+        <div class="heart">♥</div>
+    </div>
+
+    <!-- LETTER -->
+
+    <section class="letter" id="letter">
+
+        <h2>To Cherry,</h2>
+
+        <p>
+            I don't know if these words will change anything,
+            but there are things I've been keeping in my heart.
+            I miss you. I miss the little moments, the conversations,
+            the laughter, and the comfort of simply having you around.
+        </p>
+
+        <p>
+            I've had time to think about us, about what happened,
+            and about the things I wish I had done differently.
+            I'm not writing this to pressure you or to ask you
+            to forget the past. I just want you to know that
+            you still matter to me.
+        </p>
+
+        <p>
+            If there's still a little part of you that wonders
+            what we could be, I'd be grateful for the chance
+            to talk, listen, and see whether we can find our
+            way back to each other—slowly, honestly, and together.
+        </p>
+
+        <p>
+            And if your heart has moved on, I'll respect that too.
+            You deserve happiness, always.
+        </p>
+
+        <div class="signature">
+            I miss you, more than you know. ♡
+        </div>
+
+    </section>
+
+    <!-- INTERACTIVE BUTTONS -->
+
+    <div class="actions">
+
+        <button class="primary" id="talk">
+            ♡ Can we talk?
+        </button>
+
+        <button class="secondary" id="remember">
+            A memory for you
+        </button>
+
+    </div>
+
+    <div id="response" aria-live="polite"></div>
+
+    <div class="small">
+        NO PRESSURE. JUST HONEST FEELINGS.
+    </div>
+
+</main>
+
+<footer>
+    MADE WITH HONESTY AND A LITTLE HOPE · ♡
+</footer>
+
+<!-- JAVASCRIPT ANIMATIONS -->
+
+<script>
+
+const layer = document.getElementById('petals');
+
+// CREATE FALLING PETALS
+
+function makePetal() {
+
+    const p = document.createElement('span');
+
+    p.className = 'petal';
+
+    p.textContent = Math.random() > 0.5 ? '♡' : '✿';
+
+    p.style.left = Math.random() * 100 + 'vw';
+
+    p.style.fontSize =
+        (12 + Math.random() * 16) + 'px';
+
+    p.style.setProperty(
+        '--drift',
+        (Math.random() * 160 - 80) + 'px'
+    );
+
+    p.style.animationDuration =
+        (8 + Math.random() * 8) + 's';
+
+    layer.appendChild(p);
+
+    setTimeout(() => p.remove(), 17000);
+}
+
+// CONTINUOUS ANIMATION
+
+setInterval(makePetal, 650);
+
+
+// CAN WE TALK BUTTON
+
+document.getElementById('talk').addEventListener('click', () => {
+
+    document.getElementById('response').textContent =
+        'If you’re open to it, I’d really like to hear how you feel. No pressure, whenever you’re ready. ♡';
+
+});
+
+
+// MEMORY BUTTON
+
+document.getElementById('remember').addEventListener('click', () => {
+
+    const lines = [
+        'Some moments stay with us because they meant something. ♡',
+
+        'I still smile when a little thing reminds me of you.',
+
+        'Whatever happens next, I’m grateful our paths crossed.',
+
+        'I hope life has been gentle with you.'
+    ];
+
+    document.getElementById('response').textContent =
+        lines[Math.floor(Math.random() * lines.length)];
+
+});
+
+</script>
+
+</body>
+</html>
